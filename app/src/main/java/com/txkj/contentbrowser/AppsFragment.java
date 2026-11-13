@@ -342,7 +342,8 @@ public class AppsFragment extends Fragment {
 //                                result.displayName != null &&
 //                                result.displayName.equals("LocalSend")
                                 result.packageName != null &&
-                                result.packageName.equals("org.localsend.localsend_app")
+                                (result.packageName.equals("org.localsend.localsend_app") ||
+                                        result.packageName.equals("net.slions.fulguris.full.download"))
                         ) {
                             result.isInner = true;
                             results.add(result);
