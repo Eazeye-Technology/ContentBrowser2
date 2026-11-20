@@ -5,6 +5,7 @@ import android.app.Dialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -21,6 +22,7 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AutoCompleteTextView;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 
@@ -359,8 +361,41 @@ public class HomeFragment61 extends Fragment {
             }
         }
 
+        if (true) {
+            view.findViewById(R.id.llVersion).setVisibility(View.VISIBLE);
+            view.findViewById(R.id.llVersion).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if (getActivity() instanceof MainActivity2) {
+                        ((MainActivity2) getActivity()).checkVersion(true);
+                    } else if (getActivity() instanceof MainActivity6) {
+                        ((MainActivity6) getActivity()).checkVersion(true);
+                        ((MainActivity6) getActivity()).startCheckVersionAnimation(
+                                g_rootView.findViewById(R.id.ivVersion));
+                    }
+                }
+            });
+            ((TextView) view.findViewById(R.id.tvVersion)).setText("v" + getLocalVersion());
+        }
+
+        toggleViewOrder(EinkUtils.getRightScreen(getActivity()));
 
         return view;
+    }
+
+    public String getLocalVersion() {
+        PackageInfo packageInfo = null;
+        try {
+            packageInfo = getContext().getApplicationContext().getPackageManager()
+                    .getPackageInfo(getContext().getPackageName(), 0);
+        } catch (PackageManager.NameNotFoundException e) {
+            e.printStackTrace();
+        }
+        if (packageInfo != null) {
+            return packageInfo.versionName;
+        } else {
+            return "";
+        }
     }
 
     private boolean toggleSearch(boolean forceShowSearchButton) {
@@ -544,9 +579,9 @@ public class HomeFragment61 extends Fragment {
             //FIXME:check version
             if (isClick) {
                 if (getActivity() instanceof MainActivity2) {
-                    ((MainActivity2) getActivity()).checkVersion();
+                    ((MainActivity2) getActivity()).checkVersion(true);
                 } else if (getActivity() instanceof MainActivity6) {
-                    ((MainActivity6) getActivity()).checkVersion();
+                    ((MainActivity6) getActivity()).checkVersion(true);
                 }
             }
 
@@ -841,5 +876,24 @@ public class HomeFragment61 extends Fragment {
                 }
             }
         }
+    }
+
+    public void toggleViewOrder(boolean isRightScreen) {
+        LinearLayout container = (LinearLayout) findViewById(R.id.llParent);
+        container.post(() -> {
+            View v0 = container.findViewById(R.id.left_menu);
+            View v1 = container.findViewById(R.id.llParentCenter);
+            View v2 = container.findViewById(R.id.llParentRight);
+            container.removeAllViews();
+            if (isRightScreen) {
+                container.addView(v0);
+                container.addView(v1);
+                container.addView(v2);
+            } else {
+                container.addView(v2);
+                container.addView(v1);
+                container.addView(v0);
+            }
+        });
     }
 }

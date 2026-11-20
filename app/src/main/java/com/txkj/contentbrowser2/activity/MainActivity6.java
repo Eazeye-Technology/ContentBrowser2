@@ -75,12 +75,18 @@ public class MainActivity6 extends AppCompatActivity {
         EinkUtils.forceEinkFullUpdateWithView(findViewById(R.id.content_layout));
     }
 
-    public void checkVersion() {
+    public void checkVersion(boolean hasFeedback) {
         if (UpgradeUtil.USE_UPGRADE) {
             if (upgradeUtil != null) {
                 //upgradeUtil.onCreateUpdateReceiver();
-                upgradeUtil.checkVersion();
+                upgradeUtil.checkVersion(hasFeedback);
             }
+        }
+    }
+
+    public void startCheckVersionAnimation(View view) {
+        if (upgradeUtil != null && upgradeUtil.rotateAnimHelper != null) {
+            upgradeUtil.rotateAnimHelper.start(view);
         }
     }
 
@@ -182,7 +188,7 @@ public class MainActivity6 extends AppCompatActivity {
                 if (UpgradeUtil.USE_UPGRADE) {
                     if (upgradeUtil != null) {
                         upgradeUtil.onCreateUpdateReceiver();
-                        upgradeUtil.checkVersion();
+                        upgradeUtil.checkVersion(false);
                     }
                 }
             }

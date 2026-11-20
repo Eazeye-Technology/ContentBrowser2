@@ -66,11 +66,11 @@ import java.io.File;
 import java.util.ArrayList;
 
 public class MainActivity2 extends AppCompatActivity {
-    public void checkVersion() {
+    public void checkVersion(boolean hasFeedback) {
         if (UpgradeUtil.USE_UPGRADE) {
             if (upgradeUtil != null) {
                 //upgradeUtil.onCreateUpdateReceiver();
-                upgradeUtil.checkVersion();
+                upgradeUtil.checkVersion(hasFeedback);
             }
         }
     }
@@ -402,7 +402,7 @@ public class MainActivity2 extends AppCompatActivity {
             if (UpgradeUtil.USE_UPGRADE) {
                 if (upgradeUtil != null) {
                     upgradeUtil.onCreateUpdateReceiver();
-                    upgradeUtil.checkVersion();
+                    upgradeUtil.checkVersion(false);
                 }
             }
         }

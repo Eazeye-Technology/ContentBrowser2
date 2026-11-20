@@ -15,14 +15,22 @@
         myapp:showAsAction="always"/>
 
     <item android:id="@+id/choosefile"
-        android:title="Reading App and Auto Update"
+        android:title="Reading App"
         myapp:showAsAction="always"/>
     <item android:id="@+id/opennote"
-        android:title="Drawing App and Auto Update"
+        android:title="Drawing App"
         myapp:showAsAction="always"/>
     <item android:id="@+id/openbrowser"
         android:title="Web Browser"
         myapp:showAsAction="always"
         android:visible="false"
+        />
+
+    <item android:id="@+id/displayTool"
+        android:title="Display Tool Left Screen"
+        myapp:showAsAction="always"
+        android:visible="true"
+        android:checked="false"
+        android:checkable="true"
         />
 </menu>

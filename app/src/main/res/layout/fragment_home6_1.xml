@@ -26,6 +26,7 @@
             android:layout_height="0px"
             android:orientation="horizontal"
             android:layout_weight="1"
+            android:id="@+id/llParent"
             >
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -61,6 +62,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="24dp"
                 android:layout_marginLeft="-2dp"
+                android:id="@+id/llParentCenter"
                 />
             <LinearLayout
                 android:layout_width="0px"
@@ -70,6 +72,7 @@
                 android:paddingTop="40px"
                 android:paddingLeft="40px"
                 android:paddingRight="40px"
+                android:id="@+id/llParentRight"
                 >
                 <LinearLayout
                     android:layout_width="match_parent"

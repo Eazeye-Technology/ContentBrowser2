@@ -103,9 +103,9 @@ public class AppsFragment extends Fragment {
             @Override
             public boolean onMenuItemClick(@NonNull MenuItem menuItem) {
                 if (getActivity() instanceof MainActivity2) {
-                    ((MainActivity2) getActivity()).checkVersion();
+                    ((MainActivity2) getActivity()).checkVersion(true);
                 } else if (getActivity() instanceof MainActivity6) {
-                    ((MainActivity6) getActivity()).checkVersion();
+                    ((MainActivity6) getActivity()).checkVersion(true);
                 }
                 return true;
             }
@@ -156,9 +156,35 @@ public class AppsFragment extends Fragment {
                 return true;
             }
         });
+        MenuItem displayTool = menu.findItem(R.id.displayTool);
+        displayTool.setChecked(!EinkUtils.getRightScreen(getActivity()));
+        displayTool.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(@NonNull MenuItem menuItem) {
+                boolean isRightScreen = !EinkUtils.getRightScreen(getActivity());
+                EinkUtils.setRightScreen(getActivity(), isRightScreen);
+                displayTool.setChecked(!EinkUtils.getRightScreen(getActivity()));
+
+                try {
+                    if (getActivity() instanceof MainActivity6) {
+                        if (((MainActivity6) getActivity()).mHomeFragment61 != null) {
+                            ((MainActivity6) getActivity()).mHomeFragment61.toggleViewOrder(isRightScreen);
+                        }
+                        if (((MainActivity6) getActivity()).mHomeFragment62 != null) {
+                            ((MainActivity6) getActivity()).mHomeFragment62.toggleViewOrder(isRightScreen);
+                        }
+                    }
+                } catch (Throwable eee) {
+                    eee.printStackTrace();
+                }
+
+                return false;
+            }
+        });
 
         popupMenu.show();
     }
+    //private boolean isRightScreen = true;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,

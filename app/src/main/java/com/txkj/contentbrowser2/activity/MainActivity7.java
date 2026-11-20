@@ -41,11 +41,11 @@ public class MainActivity7 extends AppCompatActivity {
         EinkUtils.forceEinkFullUpdateWithView(findViewById(R.id.content_layout));
     }
 
-    public void checkVersion() {
+    public void checkVersion(boolean hasFeedback) {
         if (UpgradeUtil.USE_UPGRADE) {
             if (upgradeUtil != null) {
                 //upgradeUtil.onCreateUpdateReceiver();
-                upgradeUtil.checkVersion();
+                upgradeUtil.checkVersion(hasFeedback);
             }
         }
     }
@@ -122,7 +122,7 @@ public class MainActivity7 extends AppCompatActivity {
                 if (UpgradeUtil.USE_UPGRADE) {
                     if (upgradeUtil != null) {
                         upgradeUtil.onCreateUpdateReceiver();
-                        upgradeUtil.checkVersion();
+                        upgradeUtil.checkVersion(false);
                     }
                 }
             }

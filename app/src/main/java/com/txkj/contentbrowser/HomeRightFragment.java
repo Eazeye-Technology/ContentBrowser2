@@ -658,9 +658,9 @@ public class HomeRightFragment extends Fragment {
                     }
                 } else {
                     if (getActivity() instanceof MainActivity2) {
-                        ((MainActivity2) getActivity()).checkVersion();
+                        ((MainActivity2) getActivity()).checkVersion(true);
                     } else if (getActivity() instanceof MainActivity6) {
-                        ((MainActivity6) getActivity()).checkVersion();
+                        ((MainActivity6) getActivity()).checkVersion(true);
                     }
                 }
             }

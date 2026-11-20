@@ -3,6 +3,8 @@ package com.txkj.contentbrowser;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
@@ -15,6 +17,7 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AutoCompleteTextView;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 
@@ -33,6 +36,7 @@ import com.foobnix.pdf.info.IMG;
 import com.getdirectory.DirectoryFragment2;
 import com.txkj.contentbrowser2.R;
 import com.txkj.contentbrowser2.activity.CopyCutMenuDialog;
+import com.txkj.contentbrowser2.activity.MainActivity2;
 import com.txkj.contentbrowser2.activity.MainActivity6;
 import com.txkj.smartanswer.AnswerFragment;
 
@@ -348,8 +352,39 @@ public class HomeFragment62 extends Fragment {
             }
         }
 
+        if (false) {
+            view.findViewById(R.id.llVersion).setVisibility(View.VISIBLE);
+            view.findViewById(R.id.llVersion).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if (getActivity() instanceof MainActivity2) {
+                        ((MainActivity2) getActivity()).checkVersion(true);
+                    } else if (getActivity() instanceof MainActivity6) {
+                        ((MainActivity6) getActivity()).checkVersion(true);
+                    }
+                }
+            });
+            ((TextView) view.findViewById(R.id.tvVersion)).setText("v" + getLocalVersion());
+        }
+
+        toggleViewOrder(EinkUtils.getRightScreen(getActivity()));
 
         return view;
+    }
+
+    public String getLocalVersion() {
+        PackageInfo packageInfo = null;
+        try {
+            packageInfo = getContext().getApplicationContext().getPackageManager()
+                    .getPackageInfo(getContext().getPackageName(), 0);
+        } catch (PackageManager.NameNotFoundException e) {
+            e.printStackTrace();
+        }
+        if (packageInfo != null) {
+            return packageInfo.versionName;
+        } else {
+            return "";
+        }
     }
 
     private boolean toggleSearch(boolean forceShowSearchButton) {
@@ -810,6 +845,26 @@ public class HomeFragment62 extends Fragment {
                 }
             }
         }
+    }
+
+
+    public void toggleViewOrder(boolean isRightScreen) {
+        LinearLayout container = (LinearLayout) findViewById(R.id.llParent);
+        container.post(() -> {
+            View v0 = container.findViewById(R.id.left_menu);
+            View v1 = container.findViewById(R.id.llParentCenter);
+            View v2 = container.findViewById(R.id.llParentRight);
+            container.removeAllViews();
+            if (isRightScreen) {
+                container.addView(v0);
+                container.addView(v1);
+                container.addView(v2);
+            } else {
+                container.addView(v2);
+                container.addView(v1);
+                container.addView(v0);
+            }
+        });
     }
 
 }
