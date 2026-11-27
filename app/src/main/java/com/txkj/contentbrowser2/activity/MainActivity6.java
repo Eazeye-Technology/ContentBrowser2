@@ -20,6 +20,7 @@ import android.view.ViewTreeObserver;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AutoCompleteTextView;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupMenu;
@@ -366,5 +367,15 @@ public void onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
                 LOG.e(e);
             }
         }
+    }
+
+    @Override
+    public boolean onKeyUp(int keyCode, KeyEvent event) {
+        if (keyCode == 132) {
+            View rootLayout = findViewById(R.id.root_layout);
+            EinkUtils.forceEinkFullUpdateWithView(rootLayout);
+            return true;
+        }
+        return super.onKeyUp(keyCode, event);
     }
 }

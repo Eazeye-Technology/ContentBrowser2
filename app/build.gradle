@@ -12,8 +12,8 @@ android {
         applicationId "com.txkj.contentbrowser2"
         minSdk 21 //23 //24
         targetSdk 35//36 //35 //
-        versionCode 16118
-        versionName "1.61.18"
+        versionCode 16119
+        versionName "1.61.19"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
