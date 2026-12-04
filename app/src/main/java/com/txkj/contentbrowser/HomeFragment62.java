@@ -848,7 +848,9 @@ public class HomeFragment62 extends Fragment {
     }
 
 
-    public void toggleViewOrder(boolean isRightScreen) {
+    public void toggleViewOrder(boolean isRightScreen_) {
+        final boolean isRightScreen = false; //TODO:added, always on right
+
         LinearLayout container = (LinearLayout) findViewById(R.id.llParent);
         container.post(() -> {
             View v0 = container.findViewById(R.id.left_menu);
